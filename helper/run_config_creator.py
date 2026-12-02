@@ -5,7 +5,7 @@ File for generating the run configurations for the project.
 import os
 
 
-years = [2024]
+years = [2026]
 dir_base = os.path.join(os.path.dirname(os.path.abspath(__file__)))
 run_base = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "../.idea/runConfigurations"

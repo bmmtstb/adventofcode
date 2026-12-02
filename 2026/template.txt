@@ -1,0 +1,31 @@
+import unittest
+
+
+def load_data(fp: str) -> ...:
+    pass
+
+
+def part1() -> ...:
+    """Part1: ..."""
+    pass
+
+
+def part2() -> ...:
+    """Part2: ..."""
+
+
+class Test2026DayXXX(unittest.TestCase):
+
+    fp = "./data/XXX-test.txt"
+    test_data = load_data(fp)
+
+    def test_(self):
+        self.assertEqual(..., ...)
+
+
+if __name__ == '__main__':
+    print(">>> Start Main XXX:")
+    puzzle_data = load_data("./data/XXX.txt")
+    print("Part 1): ", part1())
+    print("Part 2): ", part2())
+    print("End Main XXX<<<")
