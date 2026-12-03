@@ -6,13 +6,13 @@ Most day solutions require reading some sort of list from a file.
 
 from typing import List, TypeVar, Union, Callable
 
-InstanceType = TypeVar("InstanceType", bound=type)
+InstanceType = TypeVar("InstanceType")
 
 
 def load_file_and_split(
     fp: str,
     sep: str = "\n",
-    inst: Union[InstanceType, Callable[[any], InstanceType]] = str,
+    inst: type[InstanceType] | Callable[[str], InstanceType] = str,
 ) -> List[InstanceType]:
     """
     Read a file and split it at every occurrence of separator.
@@ -33,9 +33,9 @@ def load_file_and_split(
 
 def read_lines_as_list(
     fp,
-    inst: Union[InstanceType, Callable[[any], InstanceType]] = str,
-    split: str = None,
-) -> list[Union[InstanceType, list[InstanceType]]]:
+    inst: type[InstanceType] | Callable[[str], InstanceType] = str,
+    split: str | None = None,
+) -> list[InstanceType | list[InstanceType]]:
     """Reads the file at filepath.
     Splits "every" line into substrings if provided.
     Additionally, casts the value(s) of all (possibly split lines) to the given type.
