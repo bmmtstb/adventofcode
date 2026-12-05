@@ -4,7 +4,7 @@ General file handling functions.
 Most day solutions require reading some sort of list from a file.
 """
 
-from typing import List, TypeVar, Union, Callable
+from typing import List, TypeVar, Callable
 
 InstanceType = TypeVar("InstanceType")
 
@@ -35,7 +35,7 @@ def read_lines_as_list(
     fp,
     inst: type[InstanceType] | Callable[[str], InstanceType] = str,
     split: str | None = None,
-) -> list[InstanceType | list[InstanceType]]:
+) -> list[InstanceType] | list[list[InstanceType]]:
     """Reads the file at filepath.
     Splits "every" line into substrings if provided.
     Additionally, casts the value(s) of all (possibly split lines) to the given type.
